@@ -297,17 +297,6 @@ export default function App() {
               </p>
             </div>
 
-            <Card className="absolute -bottom-5 left-0 flex flex-row items-center gap-3 rounded-2xl border border-white/90 bg-white/95 p-3 shadow-[0_14px_38px_rgba(8,24,46,.14)] backdrop-blur-xl sm:-left-8">
-              <span className="grid size-9 place-items-center rounded-xl border border-[#d9e7fd] bg-[#eaf2ff] text-[#1f66e5]">
-                {icon("M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1")}
-                <span className="absolute size-1.5 rounded-full bg-[#1f66e5]" />
-              </span>
-              <span>
-                <span className="block font-mono text-[8px] tracking-[0.14em] text-[#8394a9]">NOW</span>
-                <strong className="block text-[12.5px] font-semibold text-[#0b1f3a]">Mimi 校园配送 · 试运行</strong>
-              </span>
-            </Card>
-
             <Card className="absolute -right-2 top-16 flex flex-row items-center gap-2 rounded-2xl border border-white/90 bg-white/95 px-3 py-2.5 shadow-[0_14px_38px_rgba(8,24,46,.14)] backdrop-blur-xl sm:-right-6">
               <i className="size-2 rounded-full bg-emerald-500 shadow-[0_0_0_3px_rgba(16,185,129,.13)]" />
               <span>
