@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Button, Card, Chip, Link } from "@heroui/react";
 import Chat from "./components/Chat";
-import { navItems, profile, projects, research } from "./data";
+import { experience, navItems, profile, projects, research, skills } from "./data";
 
 /* ---------- small icons ---------- */
 
@@ -272,7 +272,7 @@ export default function App() {
               </div>
               <div>
                 <p className="mb-1 font-mono text-[9px] tracking-[0.16em] text-[#8394a9]">关注</p>
-                <p className="font-medium">RAG / GraphRAG · 多模态</p>
+                <p className="font-medium">Agent · RAG / GraphRAG · 多模态</p>
               </div>
               <div>
                 <p className="mb-1 font-mono text-[9px] tracking-[0.16em] text-[#8394a9]">状态</p>
@@ -346,16 +346,16 @@ export default function App() {
               {
                 index: "03",
                 label: "技术栈",
-                title: "RAG / GraphRAG · 全栈工程",
-                body: "做过 Text2Cypher、混合检索和 SSE 流式问答；也做 Next.js / Vue 3 前端与 FastAPI / Flask 后端。",
-                tags: ["RAG / GraphRAG", "Python", "Next.js", "Vue 3"],
+                title: "Agent / RAG / 全栈工程",
+                body: "AI 应用：Agent 工作流、工具调用、长期记忆、RAG / GraphRAG、Text2Cypher、CLIP；全栈：TypeScript、React / Next.js、Vue 3、FastAPI；工程：Docker、Kubernetes、Jenkins、GitLab。",
+                tags: ["Agent", "RAG / GraphRAG", "TypeScript", "Kubernetes"],
                 icon: "M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17ZM3.5 12h17M12 3.5c2.3 2.4 3.5 5.3 3.5 8.5S14.3 18.1 12 20.5C9.7 18.1 8.5 15.2 8.5 12S9.7 5.9 12 3.5Z",
               },
               {
                 index: "04",
                 label: "现在",
                 title: "做项目，准备校招",
-                body: "Mimi 校园配送在试运行；医学数据平台已在内网投入使用。2027 届校招，一周内可到岗。",
+                body: "半云科技 AI 全栈开发实习（2026.10–2026.12）；Mimi 校园配送在试运行；医学数据平台已在内网投入使用。2027 届校招，一周内可到岗。",
                 tags: ["一周内到岗", "实习 6 个月+"],
                 icon: "M20.5 3.5c-7 .4-11.3 3.4-13 9.2M4 21c.7-6.5 4.2-10.1 10.8-11.1M14.5 4c1.7 1.2 3.2 2.7 4.4 4.4",
               },
@@ -404,10 +404,76 @@ export default function App() {
           </Card>
         </section>
 
+        {/* Experience & skills */}
+        <section id="experience" className="mx-auto w-full max-w-[1160px] px-5 py-14 sm:px-6 sm:py-16 lg:py-24">
+          <SectionHeading
+            kicker="02 / EXPERIENCE & SKILLS"
+            title={<>在真实团队里，<br />把 AI 工程跑起来。</>}
+            lead="2026 年 10–12 月在 半云科技 担任 AI 全栈开发实习生；技能覆盖 AI 应用、全栈开发和数据工程化三层。"
+          />
+
+          <div className="grid gap-4 lg:grid-cols-[.92fr_1.08fr]">
+            <Card className="flex flex-col rounded-2xl border border-[#dfe7f2] bg-white/80 p-6 shadow-sm">
+              <div className="flex items-center justify-between border-b border-[#e8eef7] pb-4">
+                <span className="font-mono text-[9px] tracking-[0.16em] text-[#1f66e5]">PERSONAL SKILLS</span>
+                <span className="font-mono text-[9px] tracking-[0.12em] text-[#a6b4c6]">三层能力</span>
+              </div>
+              <div className="mt-1 flex flex-col">
+                {skills.map((skill, index) => (
+                  <div key={skill.label} className="border-b border-[#eef3fa] py-5 last:border-0">
+                    <div className="flex items-center justify-between gap-4">
+                      <h3 className="text-[16px] font-semibold tracking-[-0.02em] text-[#0b1f3a]">{skill.label}</h3>
+                      <span className="font-mono text-[9px] text-[#a6b4c6]">0{index + 1}</span>
+                    </div>
+                    <p className="mt-2 text-[13px] leading-7 text-[#5d6f87]">{skill.text}</p>
+                    <div className="mt-3 hidden flex-wrap gap-1.5 sm:flex">
+                      {skill.tags.map((tag) => <Tag key={tag}>{tag}</Tag>)}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </Card>
+
+            {experience.map((job) => (
+              <Card key={`${job.company}-${job.period}`} className="rounded-2xl border border-[#dfe7f2] bg-white/85 p-6 shadow-sm">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <Chip size="sm" variant="soft" color="accent" className="h-6 rounded-full px-2.5 text-[10px] font-medium">
+                    <i className="size-1.5 rounded-full bg-[#1f66e5]" />
+                    实习经历
+                  </Chip>
+                  <span className="font-mono text-[9.5px] tracking-[0.05em] text-[#8394a9]">{job.period}</span>
+                </div>
+
+                <div className="mt-5">
+                  <h3 className="text-[22px] font-semibold leading-tight tracking-[-0.025em] text-[#0b1f3a]">{job.company}</h3>
+                  <p className="mt-1.5 text-[14px] font-medium text-[#1558cc]">{job.role}</p>
+                  <p className="mt-2 text-[12px] text-[#8394a9]">{job.platform} / {job.stack.join(" / ")}</p>
+                </div>
+
+                <p className="mt-5 border-t border-[#eef3fa] pt-5 text-[13.5px] leading-7 text-[#40536c]">
+                  {job.responsibility}
+                </p>
+
+                <ul className="mt-4 space-y-3">
+                  {job.bullets.map((bullet) => (
+                    <li key={bullet.label} className="grid grid-cols-[14px_minmax(0,1fr)] gap-2.5">
+                      <span className="mt-[9px] size-1.5 rounded-full bg-[#1f66e5]" />
+                      <p className="text-[13px] leading-7 text-[#5d6f87]">
+                        <strong className="font-medium text-[#334963]">{bullet.label}：</strong>
+                        {bullet.text}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </Card>
+            ))}
+          </div>
+        </section>
+
         {/* Projects */}
         <section id="projects" className="mx-auto w-full max-w-[1160px] px-5 py-14 sm:px-6 sm:py-16 lg:py-24">
           <SectionHeading
-            kicker="02 / PROJECTS"
+            kicker="03 / PROJECTS"
             title={<>项目不在多，<br />在于能跑通。</>}
             lead="从校园配送到临床数据平台，再到中医药知识图谱问答；每个项目都尽量覆盖数据、后端、前端和部署。"
           />
@@ -472,7 +538,7 @@ export default function App() {
         {/* Research */}
         <section id="research" className="mx-auto w-full max-w-[1160px] px-5 py-14 sm:px-6 sm:py-16 lg:py-24">
           <SectionHeading
-            kicker="03 / RESEARCH"
+            kicker="04 / RESEARCH"
             title={<>科研与论文，<br />是另一条训练链路。</>}
             lead="三篇论文在投或大修，一项发明专利受理中；方向集中在多模态知识图谱、知识补全与推荐。"
           />
@@ -498,7 +564,7 @@ export default function App() {
         <section id="chat" className="border-y border-[#d9e6f8] bg-[radial-gradient(720px_480px_at_90%_10%,rgba(31,102,229,.12),transparent_68%),linear-gradient(180deg,#f0f6ff_0%,#eaf2ff_100%)] py-14 sm:py-16 lg:py-24">
           <div className="mx-auto grid w-full max-w-[1160px] gap-10 px-5 sm:px-6 lg:grid-cols-[.82fr_1.18fr] lg:gap-16">
             <div className="pt-1">
-              <p className="mb-4 font-mono text-[10px] font-semibold tracking-[0.18em] text-[#1f66e5]">04 / DIGITAL TWIN</p>
+              <p className="mb-4 font-mono text-[10px] font-semibold tracking-[0.18em] text-[#1f66e5]">05 / DIGITAL TWIN</p>
               <h2 className="text-[clamp(2rem,4.4vw,3.4rem)] font-bold leading-[1.13] tracking-[-0.045em] text-[#08182e]">
                 和我的<br />数字分身聊聊
               </h2>
@@ -509,7 +575,7 @@ export default function App() {
               <Card className="mt-7 max-w-[430px] gap-3 rounded-2xl border border-white/90 bg-white/65 p-5 shadow-sm backdrop-blur">
                 <span className="font-mono text-[9px] tracking-[0.16em] text-[#8394a9]">它知道</span>
                 <ul className="flex flex-col gap-2.5 text-[13px] text-[#40536c]">
-                  {["我是谁、教育背景和求职状态", "项目、技术栈和科研经历", "怎么联系我"].map((item) => (
+                  {["我是谁、教育背景和求职状态", "实习经历、个人技能、项目与科研", "怎么联系我"].map((item) => (
                     <li key={item} className="flex items-center gap-2.5"><span className="text-[#1f66e5]">↗</span>{item}</li>
                   ))}
                 </ul>
@@ -529,7 +595,7 @@ export default function App() {
             <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(620px_400px_at_86%_2%,rgba(31,102,229,.36),transparent_64%),radial-gradient(440px_340px_at_4%_108%,rgba(76,164,255,.13),transparent_70%)]" />
             <div className="tech-grid-dark pointer-events-none absolute inset-0" />
             <div className="relative z-10">
-              <p className="mb-4 font-mono text-[10px] font-semibold tracking-[0.18em] text-[#8bb8ff]">05 / CONTACT</p>
+              <p className="mb-4 font-mono text-[10px] font-semibold tracking-[0.18em] text-[#8bb8ff]">06 / CONTACT</p>
               <h2 className="mb-4 text-balance text-[clamp(1.65rem,3.6vw,2.7rem)] font-bold leading-[1.15] tracking-[-0.045em]">
                 2027 届校招，<br />找 AI 应用 / 全栈机会。
               </h2>

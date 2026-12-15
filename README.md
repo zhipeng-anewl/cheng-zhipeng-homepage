@@ -72,6 +72,7 @@ vite.config.mjs          Vite + Tailwind 配置
 
 - Hero：姓名、方向、教育信息、看项目 / 联系我
 - About：身份、教育、技术栈、当前状态
+- Experience & Skills：半云科技 AI 全栈开发实习，以及 AI 应用 / 全栈 / 数据与工程化三层技能
 - Projects：一个主项目 + 两个次级项目，使用 HeroUI Card / Chip
 - Research：论文与专利状态
 - Digital Twin：HeroUI Card + TextArea + Button 聊天区
